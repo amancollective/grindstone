@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grindstone: small habits, tracked simply</title>
+  <meta name="description" content="A calm habit tracker. Tick off your day in seconds, see the weeks add up, and pick back up after a missed day. Private and offline.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#3E2A8C">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Grindstone" class="logo" width="192" height="44">
+    <nav class="tabs" aria-label="Screens">
+      <button type="button" class="tab" data-view="today" aria-current="page">Today</button>
+      <button type="button" class="tab" data-view="progress">Progress</button>
+      <button type="button" class="tab" data-view="week">Week</button>
+      <button type="button" class="tab" data-view="habits">Habits</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-today" class="view" aria-labelledby="day-title">
+      <div class="day-nav">
+        <button type="button" class="icon-btn" id="day-prev" aria-label="Previous day">‹</button>
+        <div class="day-head">
+          <h1 id="day-title">Today</h1>
+          <p id="day-sub" class="sub"></p>
+        </div>
+        <button type="button" class="icon-btn" id="day-next" aria-label="Next day">›</button>
+      </div>
+      <ul id="day-list" class="checklist" aria-live="polite"></ul>
+      <div id="day-empty" class="empty" hidden>
+        <h2>Start with one small habit</h2>
+        <p>Pick something you can do on a tired day. You can add more later.</p>
+        <div class="chips" id="starter-chips"></div>
+        <button type="button" class="btn" id="go-add">Add your own</button>
+      </div>
+      <p id="day-note" class="note"></p>
+    </section>
+
+    <section id="view-progress" class="view" aria-labelledby="progress-title" hidden>
+      <h1 id="progress-title">Progress</h1>
+      <p class="sub">Streaks forgive one missed day. Miss two in a row and the streak starts again.</p>
+      <div id="progress-list" class="cards"></div>
+    </section>
+
+    <section id="view-week" class="view" aria-labelledby="week-title" hidden>
+      <div class="day-nav">
+        <button type="button" class="icon-btn" id="week-prev" aria-label="Previous week">‹</button>
+        <div class="day-head">
+          <h1 id="week-title">This week</h1>
+          <p id="week-sub" class="sub"></p>
+        </div>
+        <button type="button" class="icon-btn" id="week-next" aria-label="Next week">›</button>
+      </div>
+      <div id="week-body"></div>
+    </section>
+
+    <section id="view-habits" class="view" aria-labelledby="habits-title" hidden>
+      <h1 id="habits-title">Habits</h1>
+      <form id="habit-form" class="card form" autocomplete="off">
+        <h2 id="form-title">Add a habit</h2>
+        <label class="field">What will you do?
+          <input id="f-name" maxlength="80" required placeholder="Walk for 20 minutes">
+        </label>
+        <div class="chips" id="suggest-chips" aria-label="Ideas"></div>
+        <fieldset class="field">
+          <legend>How often?</legend>
+          <label class="radio"><input type="radio" name="kind" value="daily" checked> Every day</label>
+          <label class="radio"><input type="radio" name="kind" value="days"> On certain days</label>
+          <label class="radio"><input type="radio" name="kind" value="weekly"> A number of times a week</label>
+        </fieldset>
+        <fieldset class="field days" id="f-days" hidden>
+          <legend>Which days?</legend>
+          <div class="day-picks" id="day-picks"></div>
+        </fieldset>
+        <label class="field" id="f-times-wrap" hidden>Times a week
+          <select id="f-times"></select>
+        </label>
+        <fieldset class="field">
+          <legend>Colour</legend>
+          <div class="swatches" id="swatches"></div>
+        </fieldset>
+        <div class="row">
+          <button type="submit" class="btn" id="f-save">Add habit</button>
+          <button type="button" class="btn ghost" id="f-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <h2 class="section">Your habits</h2>
+      <ul id="habit-list" class="habit-list"></ul>
+      <details class="card archived" id="archived-wrap" hidden>
+        <summary>Paused habits</summary>
+        <ul id="archived-list" class="habit-list"></ul>
+      </details>
+
+      <h2 class="section">Settings</h2>
+      <div class="card settings">
+        <label class="field inline">Weeks start on
+          <select id="week-start">
+            <option value="0">Monday</option>
+            <option value="6">Sunday</option>
+          </select>
+        </label>
+        <p class="sub">Everything stays in this browser. Nothing is sent anywhere. Save a backup now and then, and use it to move your habits to another phone or computer.</p>
+        <div class="row">
+          <button type="button" class="btn ghost" id="backup">Save a backup</button>
+          <button type="button" class="btn ghost" id="restore">Restore a backup</button>
+          <input type="file" id="restore-file" accept=".json,application/json" hidden>
+          <button type="button" class="btn ghost danger" id="wipe">Delete everything</button>
+        </div>
+        <p id="settings-msg" class="note" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Grindstone is free and open source. <a href="https://github.com/amancollective/grindstone">Code and help</a> · Made by <a href="https://amandudeja.com">Aman Dudeja</a></p>
+  </footer>
+</body>
+</html>

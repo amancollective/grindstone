@@ -1,0 +1,32 @@
+{
+  "name": "grindstone",
+  "version": "1.0.0",
+  "description": "A calm habit tracker. Tick off your day in seconds, see the weeks add up, and pick back up after a missed day. Private and offline.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/grindstone",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/grindstone.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/grindstone/issues"
+  },
+  "keywords": [
+    "habit-tracker",
+    "habits",
+    "pwa",
+    "offline",
+    "productivity",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}
